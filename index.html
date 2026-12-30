@@ -22,7 +22,7 @@
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;overflow-x:clip;background:var(--lilac);color:var(--ink);font:17px/1.5 var(--txt);-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button{font:inherit;color:inherit;border:0;cursor:pointer}
-h2{font:800 clamp(44px,11.4vw,156px)/.92 var(--big);font-variation-settings:"wdth" 100;letter-spacing:-.03em;transition:font-variation-settings 900ms var(--out)}
+h2{font:800 clamp(30px,11vw,156px)/.92 var(--big);font-variation-settings:"wdth" 100;letter-spacing:-.03em;transition:font-variation-settings 900ms var(--out)}
 .js h2.pre{font-variation-settings:"wdth" 50;transition:none}
 .sf,.reste h3{transform-origin:0 50%;transition:transform 900ms var(--out),opacity 500ms var(--out)}.js .sf.pre,.js .reste h3.pre{transform:scaleX(.5);opacity:0;transition:none}
 h3{font-size:20px;line-height:1.22;font-weight:650}
@@ -51,9 +51,9 @@ h1{font:800 20vw/.8 var(--big);font-variation-settings:"wdth" 88;letter-spacing:
 h1{white-space:nowrap}h1 span.l{display:inline-block}h1 span.l+span.l{margin-left:.2em}h1 i{font-style:normal;display:inline-block}
 .intro{font-size:clamp(19px,2vw,26px);line-height:1.35;max-width:27em;margin-bottom:clamp(22px,3vw,36px)}
 .portes{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.porte{position:relative;display:block;height:clamp(196px,29svh,250px);border-radius:28px;overflow:hidden;background:var(--c);color:var(--k,var(--ink));text-decoration:none;transition:transform 320ms var(--out)}
-.porte b{position:absolute;left:18px;top:16px;font:800 clamp(24px,6.4vw,30px)/1 var(--big);font-variation-settings:"wdth" 72;letter-spacing:-.01em}.porte span{position:absolute;left:19px;top:52px;font-size:15px;font-weight:600}
-.porte svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:58%;transition:transform 420ms var(--out);transform-origin:50% 100%}
+.porte{container-type:inline-size;position:relative;display:block;height:clamp(196px,29svh,250px);border-radius:28px;overflow:hidden;background:var(--c);color:var(--k,var(--ink));text-decoration:none;transition:transform 320ms var(--out)}
+.porte b{position:absolute;left:18px;top:16px;font:800 min(13cqw,40px)/1 var(--big);font-variation-settings:"wdth" 72;letter-spacing:-.01em;white-space:nowrap}.porte span{position:absolute;left:19px;right:12px;top:50px;font-size:15px;line-height:1.25;font-weight:600}
+.porte svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:4/3;transition:transform 420ms var(--out);transform-origin:50% 100%}
 .porte:active{transform:scale(.97);transition-duration:120ms}
 .js .porte{animation:monte 620ms var(--out) backwards;animation-delay:calc(var(--n)*70ms + 120ms)}
 @keyframes monte{from{opacity:0;transform:translateY(46px)}}
@@ -68,8 +68,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:99px;background:var(--th)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
 @media(hover:hover) and (pointer:fine){.b:hover{background:var(--ink3)}.porte:hover{transform:translateY(-10px)}.porte:hover svg{transform:scale(1.07)}}
-@media(min-width:640px) and (max-width:899px){.portes{grid-template-columns:repeat(4,minmax(0,1fr))}.porte{height:260px}.porte b{font-size:24px}}
-@media(min-width:900px){ .portes{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.porte{height:clamp(290px,47svh,460px);border-radius:34px}.porte b{font-size:clamp(28px,2.7vw,40px);left:24px;top:24px}.porte span{left:25px;top:76px;font-size:17px}}
+@media(min-width:640px) and (max-width:899px){.portes{grid-template-columns:repeat(4,minmax(0,1fr))}.porte{height:270px}}
+@media(min-width:460px) and (max-width:639px){.porte{height:auto;aspect-ratio:1/1.12}}
+@media(min-width:900px){ .portes{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.porte{height:clamp(290px,47svh,460px);border-radius:34px}.porte b{left:24px;top:24px}.porte span{left:25px;top:76px;font-size:17px}}
 </style>
 <header class="haut" id="debut"><div class="in">
 <nav aria-label="Sections"><a class="moi" href="#debut">Max Arengi</a><a class="sec" href="#articles">Articles</a><a class="sec" href="#videos">Vidéos</a><a class="sec" href="#podcast">Podcast</a><a class="sec" href="#parcours">Parcours</a><a class="ct" href="#contact">Contact</a></nav>
@@ -275,12 +276,16 @@ function taille(){h1.style.fontSize='100px';L.forEach(o=>o.e.style.fontVariation
  h1.style.fontSize=Math.min(100*w*.86/m,innerHeight*.23).toFixed(1)+'px'}
 taille();document.fonts?.ready.then(taille);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;taille()}});
 let raf=0,px=null;
-const vague=()=>L.forEach((o,i)=>setTimeout(()=>{o.b=70;vis()},350+i*55));if(!calme)vague();
+const vague=()=>L.forEach((o,i)=>setTimeout(()=>{o.b=innerWidth<760?42:70;vis()},350+i*55));if(!calme)vague();
 function vis(){if(!raf)raf=requestAnimationFrame(ressort)}
 function ressort(){raf=0;let vif=false;const pos=px?L.map(o=>{const r=o.e.getBoundingClientRect();return Math.hypot(r.left+r.width/2-px[0],(r.top+r.height/2-px[1])*.8)}):0;
  L.forEach((o,i)=>{let c=88+o.b;o.b*=.86;if(px){const d=pos[i]/(h1.clientWidth*.1);c+=62*Math.exp(-d*d)}c=Math.min(150,c);o.v=(o.v+(c-o.x)*.16)*.7;o.x+=o.v;
   if(Math.abs(o.v)>.05||Math.abs(c-o.x)>.3)vif=true;o.e.style.fontVariationSettings=`"wdth" ${o.x.toFixed(1)}`});if(vif)vis()}
 if(!calme){h1.addEventListener('pointermove',e=>{px=[e.clientX,e.clientY];vis()});h1.addEventListener('pointerdown',e=>{px=[e.clientX,e.clientY];vis()});['pointerleave','pointercancel'].forEach(t=>h1.addEventListener(t,()=>{px=null;vis()}))}
+
+/* ---------- titres des portes : jamais plus larges que la carte, quelle que soit la police ---------- */
+function cale(){$$('.porte b').forEach(b=>{b.style.fontSize='';const m=b.parentElement.clientWidth-b.offsetLeft-14;if(b.offsetWidth>m)b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)*m/b.offsetWidth).toFixed(1)+'px'})}
+cale();document.fonts?.ready.then(cale);addEventListener('resize',cale);
 
 /* ---------- articles, vidéos ---------- */
 const rail=$('#rail'),va=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+18),behavior:calme?'auto':'smooth'});
